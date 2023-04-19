@@ -1,5 +1,6 @@
 export async function getCategories() {
-  // Implemente aqui
+  fetch('https://api.mercadolibre.com/sites/MLB/categories')
+    .then((data) => console.log(data.json()));
 }
 
 export async function getProductsFromCategoryAndQuery(/* categoryId, query */) {
