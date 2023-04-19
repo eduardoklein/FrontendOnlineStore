@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { getCategories } from '../services/api';
+import '../css/Home.css';
 
 class Home extends Component {
   constructor(props) {
@@ -19,18 +20,25 @@ class Home extends Component {
   render() {
     const { dataFetch } = this.state;
     return (
-      <div data-testid="home-initial-message">
-        {
-          dataFetch.map((data, index) => (
-            <label data-testid="category" key={ index } htmlFor="radio-index">
-              {data.name}
-              <input id="radio-index" name={ data.name } type="radio" />
-            </label>
-          ))
-        }
-        <h1>
-          Digite algum termo de pesquisa ou escolha uma categoria.
-        </h1>
+      <div className="test">
+        <aside data-testid="home-initial-message" className="categories-container">
+          {
+            dataFetch.map((data, index) => (
+              <label data-testid="category" key={ index } htmlFor="radio-index">
+                <input id="radio-index" name={ data.name } type="radio" />
+                {data.name}
+              </label>
+            ))
+          }
+        </aside>
+        <div className="input-field-container">
+          <label htmlFor="">
+            <input className="input-search" type="text" />
+          </label>
+          <h1>
+            Digite algum termo de pesquisa ou escolha uma categoria.
+          </h1>
+        </div>
       </div>
     );
   }
