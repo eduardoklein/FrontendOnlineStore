@@ -21,7 +21,7 @@ class Home extends Component {
     const { dataFetch } = this.state;
     return (
       <div className="test">
-        <aside data-testid="home-initial-message" className="categories-container">
+        <aside className="categories-container">
           {
             dataFetch.map((data, index) => (
               <label data-testid="category" key={ index } htmlFor="radio-index">
@@ -35,9 +35,11 @@ class Home extends Component {
           <label htmlFor="">
             <input className="input-search" type="text" />
           </label>
-          <h1>
-            Digite algum termo de pesquisa ou escolha uma categoria.
-          </h1>
+          <div data-testid="home-initial-message" className="">
+            <h1>
+              Digite algum termo de pesquisa ou escolha uma categoria.
+            </h1>
+          </div>
         </div>
       </div>
     );
