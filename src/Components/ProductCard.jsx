@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 
-class ProductsCard extends Component {
+class ProductCard extends Component {
   render() {
     const { id, title, thumbnail, price } = this.props;
     return (
@@ -17,11 +17,11 @@ class ProductsCard extends Component {
   }
 }
 
-ProductsCard.propTypes = {
+ProductCard.propTypes = {
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   thumbnail: PropTypes.string.isRequired,
   price: PropTypes.number.isRequired,
 };
 
-export default ProductsCard;
+export default ProductCard;

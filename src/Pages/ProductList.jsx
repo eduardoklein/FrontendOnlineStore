@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 import { getCategories, listProductsByQuery, searchByCategory } from '../services/api';
-import '../css/Home.css';
-import ProductsCard from './ProductsCard';
+import '../css/ProductList.css';
+import ProductCard from '../Components/ProductCard';
 
 class ProductList extends Component {
   constructor(props) {
@@ -107,7 +107,7 @@ class ProductList extends Component {
           { arrayProducts.length === 0
             ? <h1>Nenhum produto foi encontrado</h1>
             : arrayProducts.results.map(({ title, thumbnail, price, id }) => (
-              <ProductsCard
+              <ProductCard
                 key={ id }
                 title={ title }
                 thumbnail={ thumbnail }
