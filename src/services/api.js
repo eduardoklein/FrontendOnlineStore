@@ -1,15 +1,24 @@
-export async function getCategories() {
-  const data = await fetch('https://api.mercadolibre.com/sites/MLB/categories');
-  return data.json();
-}
+export const getCategories = async () => {
+  const response = await fetch('https://api.mercadolibre.com/sites/MLB/categories');
+  const data = await response.json();
+  return data;
+};
 
-export async function getProductsFromCategoryAndQuery(categoryId, query) {
-  return fetch(`https://api.mercadolibre.com/sites/MLB/search?category=${categoryId}&q=${query}`)
-    .then((data) => data.json())
-    .then((response) => response);
-}
+export const searchByCategory = async (category) => {
+  const response = await fetch(`https://api.mercadolibre.com/sites/MLB/search?category=${category}`);
+  const data = await response.json();
+  return data;
+};
 
-export async function getProductById() {
-  // Esta implementação específica não é avaliada, mas pode ajudar você 🙂
-  // Atenção: essa função não deverá ser chamada na tela do carrinho de compras.
-}
+export const getProductsFromCategoryAndQuery = async (categoryId, query) => {
+  const response = await fetch(`https://api.mercadolibre.com/sites/MLB/search?category=${categoryId}&q=${query}`);
+  const data = await response.json();
+  return data;
+};
+
+// Não chame essa função na tela do carrinho de compras hein
+export const getProductById = async (productId) => {
+  const response = await fetch(`https://api.mercadolibre.com/items/${productId}`);
+  const data = await response.json();
+  return data;
+};

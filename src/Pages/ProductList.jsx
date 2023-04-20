@@ -1,8 +1,10 @@
 import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
+
 import { getCategories } from '../services/api';
 import '../css/Home.css';
 
-class Home extends Component {
+class ProductList extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -39,6 +41,7 @@ class Home extends Component {
             <h1>
               Digite algum termo de pesquisa ou escolha uma categoria.
             </h1>
+            <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
           </div>
         </div>
       </div>
@@ -46,4 +49,4 @@ class Home extends Component {
   }
 }
 
-export default Home;
+export default ProductList;
