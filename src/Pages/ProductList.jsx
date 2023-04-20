@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
-import { getCategories, listProductsByQuery } from '../services/api';
+import { getCategories, listProductsByQuery, searchByCategory } from '../services/api';
 import '../css/Home.css';
+import ProductsCard from './ProductsCard';
 
 class ProductList extends Component {
   constructor(props) {
@@ -10,6 +11,8 @@ class ProductList extends Component {
       dataFetch: [],
       inputSearch: '',
       arrayProducts: [],
+      selectedCategory: '',
+      productByCategory: [],
     };
   }
 
@@ -26,9 +29,6 @@ class ProductList extends Component {
     this.setState({
       arrayProducts: products,
     });
-    console.log(products);
-    console.log(products.title);
-    console.log(products.results);
   };
 
   handleChange = ({ target }) => {
@@ -39,15 +39,32 @@ class ProductList extends Component {
     });
   };
 
+  handleRadioChange = (data) => {
+    this.setState({
+      selectedCategory: data.id,
+    }, async () => {
+      const { selectedCategory } = this.state;
+      const productByCategory = await searchByCategory(selectedCategory);
+      this.setState({
+        productByCategory,
+      });
+    });
+  };
+
   render() {
-    const { dataFetch, inputSearch, arrayProducts } = this.state;
+    const { dataFetch, inputSearch, arrayProducts, productByCategory } = this.state;
     return (
       <div className="test">
         <aside className="categories-container">
           {
             dataFetch.map((data, index) => (
-              <label data-testid="category" key={ index } htmlFor="radio-index">
-                <input id="radio-index" name={ data.name } type="radio" />
+              <label data-testid="category" key={ index } htmlFor={ `radio-${index}` }>
+                <input
+                  id={ `radio-${index}` }
+                  name="category"
+                  type="radio"
+                  onChange={ () => this.handleRadioChange(data) }
+                />
                 {data.name}
               </label>
             ))
@@ -56,6 +73,7 @@ class ProductList extends Component {
         <div className="input-field-container">
           <label htmlFor="inputSearch">
             <input
+              id="inputSearch"
               className="input-search"
               data-testid="query-input"
               type="text"
@@ -77,17 +95,25 @@ class ProductList extends Component {
             </h1>
             <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
           </div>
+          {
+            productByCategory.length === 0
+              ? <h1>Nenhum produto por categoria</h1>
+              : productByCategory.results.map((data) => (
+                <div data-testid="product" key={ data.id }>
+                  <p>{data.title}</p>
+                </div>
+              ))
+          }
           { arrayProducts.length === 0
             ? <h1>Nenhum produto foi encontrado</h1>
             : arrayProducts.results.map(({ title, thumbnail, price, id }) => (
-              <div
-                data-testid="product"
+              <ProductsCard
                 key={ id }
-              >
-                <p>{title}</p>
-                <img src={ thumbnail } alt={ title } />
-                <p>{price}</p>
-              </div>
+                title={ title }
+                thumbnail={ thumbnail }
+                price={ price }
+                id={ id }
+              />
             ))}
         </div>
       </div>
