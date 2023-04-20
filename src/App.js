@@ -8,7 +8,6 @@ class App extends Component {
   render() {
     return (
       <div>
-        <h1>Online Store</h1>
         <Switch>
           <Route exact path="/" component={ Home } />
         </Switch>
