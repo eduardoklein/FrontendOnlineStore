@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
+
 import { getCategories, listProductsByQuery, searchByCategory } from '../services/api';
+
 import '../css/ProductList.css';
+
 import ProductCard from '../Components/ProductCard';
 
 class ProductList extends Component {
@@ -55,6 +58,7 @@ class ProductList extends Component {
     const { dataFetch, inputSearch, arrayProducts, productByCategory } = this.state;
     return (
       <div className="test">
+
         <aside className="categories-container">
           {
             dataFetch.map((data, index) => (
@@ -70,6 +74,7 @@ class ProductList extends Component {
             ))
           }
         </aside>
+
         <div className="input-field-container">
           <label htmlFor="inputSearch">
             <input
@@ -95,26 +100,38 @@ class ProductList extends Component {
             </h1>
             <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
           </div>
-          {
+
+          { // LIST CATEGORIES // tirei o data test id product dai
             productByCategory.length === 0
               ? <h1>Nenhum produto por categoria</h1>
               : productByCategory.results.map((data) => (
-                <div data-testid="product" key={ data.id }>
+                <div key={ data.id }>
                   <p>{data.title}</p>
                 </div>
               ))
           }
-          { arrayProducts.length === 0
-            ? <h1>Nenhum produto foi encontrado</h1>
-            : arrayProducts.results.map(({ title, thumbnail, price, id }) => (
-              <ProductCard
-                key={ id }
-                title={ title }
-                thumbnail={ thumbnail }
-                price={ price }
-                id={ id }
-              />
-            ))}
+
+          { // LIST PRODUCTS
+            arrayProducts.length === 0
+              ? <h1>Nenhum produto foi encontrado</h1>
+              : arrayProducts.results.map(({ title, thumbnail, price, id }) => (
+                <div key={ id }>
+                  <ProductCard
+                    title={ title }
+                    thumbnail={ thumbnail }
+                    price={ price }
+                    id={ id }
+                  />
+                  <Link
+                    to={ `/product/${id}` }
+                    data-testid="product-detail-link"
+                  >
+                    Detalhes
+                  </Link>
+                </div>
+
+              ))
+          }
         </div>
       </div>
     );
