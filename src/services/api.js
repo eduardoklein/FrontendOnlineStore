@@ -16,7 +16,6 @@ export const getProductsFromCategoryAndQuery = async (categoryId, query) => {
   return data;
 };
 
-// Não chame essa função na tela do carrinho de compras hein
 export const getProductById = async (productId) => {
   const response = await fetch(`https://api.mercadolibre.com/items/${productId}`);
   const data = await response.json();
