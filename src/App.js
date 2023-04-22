@@ -5,8 +5,6 @@ import ProductList from './Pages/ProductList';
 import ShoppingCart from './Pages/ShoppingCart';
 import Product from './Pages/Product';
 
-// import { getCategories, getProductsFromCategoryAndQuery } from './services/api';
-
 class App extends Component {
   render() {
     return (
@@ -14,11 +12,7 @@ class App extends Component {
         <Switch>
           <Route exact path="/" component={ ProductList } />
           <Route path="/shoppingcart" component={ ShoppingCart } />
-          <Route
-            path="/product/:id"
-            // render={ (props) => <Product { ...props } /> }
-            component={ Product }
-          />
+          <Route path="/product/:id" component={ Product } />
         </Switch>
       </div>
     );

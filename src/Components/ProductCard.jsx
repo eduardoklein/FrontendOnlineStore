@@ -7,8 +7,8 @@ class ProductCard extends Component {
     const {
       arrayProducts,
       clickedBtn,
-      // history,
     } = this.props;
+
     return (
       <div className="product-list">
 
@@ -36,13 +36,6 @@ class ProductCard extends Component {
 
                 <p>{`R$ ${price}`}</p>
 
-                {/* <a
-                  data-testid="product-detail-link"
-                  href={ `/product/${id}` }
-                  onClick={ () => history.push(`/product/${id}`) }
-                >
-                  Detalhes
-                </a> */}
                 <Link
                   to={ `/product/${id}` }
                   data-testid="product-detail-link"
@@ -66,7 +59,6 @@ ProductCard.propTypes = {
     price: PropTypes.number,
   })),
   clickedBtn: PropTypes.bool,
-  // history: PropTypes.string,
 }.isRequired;
 
 export default ProductCard;

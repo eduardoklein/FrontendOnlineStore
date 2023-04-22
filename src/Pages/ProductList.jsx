@@ -126,7 +126,15 @@ class ProductList extends Component {
               ? <h1>Nenhum produto por categoria</h1>
               : productByCategory.results.map((data) => (
                 <div data-testid="product" key={ data.id }>
+                  <img src={ data.thumbnail } alt={ data.title } />
                   <p>{data.title}</p>
+                  <p>{`R$ ${data.price}`}</p>
+                  <Link
+                    to={ `/product/${data.id}` }
+                    data-testid="product-detail-link"
+                  >
+                    Detalhes
+                  </Link>
                 </div>
               ))
           }
