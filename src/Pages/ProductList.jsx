@@ -6,12 +6,13 @@ import { getCategories, listProductsByQuery, searchByCategory } from '../service
 import '../css/ProductList.css';
 
 import ProductCard from '../Components/ProductCard';
+import ProductCategories from '../Components/ProductCategories';
 
 class ProductList extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      dataFetch: [],
+      categoriesFetch: [],
       inputSearch: '',
       savedInput: '',
       arrayProducts: [],
@@ -28,7 +29,7 @@ class ProductList extends Component {
 
   getCategoriesList = async () => {
     const data = await getCategories();
-    this.setState({ dataFetch: data });
+    this.setState({ categoriesFetch: data });
   };
 
   searchInputBtn = async () => {
@@ -44,9 +45,7 @@ class ProductList extends Component {
 
   updateArrayProducts = async () => {
     const { savedInput, categoryValue } = this.state;
-    // console.log(categoryValue);
     const products = await getProductsFromCategoryAndQuery(categoryValue, savedInput);
-    console.log(products);
     this.setState({
       arrayProducts: products.results,
     });
@@ -77,16 +76,16 @@ class ProductList extends Component {
   };
 
   render() {
-    const { dataFetch,
+    const { categoriesFetch,
       productByCategory,
       inputSearch, arrayProducts, clickedBtn,
     } = this.state;
 
     return (
       <div className="test">
-        <aside className="categories-container">
+        {/* <aside className="categories-container">
           {
-            dataFetch.map((data, index) => (
+            categoriesFetch.map((data, index) => (
               <label data-testid="category" key={ index } htmlFor={ `radio-${index}` }>
                 <input
                   id={ `radio-${index}` }
@@ -98,7 +97,14 @@ class ProductList extends Component {
               </label>
             ))
           }
+        </aside> */}
+        <aside className="categories-container">
+          <ProductCategories
+            categoriesFetch={ categoriesFetch }
+            handleRadioChange={ this.handleRadioChange }
+          />
         </aside>
+
         <div className="input-field-container">
           <label htmlFor="inputSearch">
             <input
@@ -121,27 +127,14 @@ class ProductList extends Component {
 
           <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
 
-          { // O req 6 exige que seja dtID "product" :P
-            productByCategory.length === 0
-              ? <h1>Nenhum produto por categoria</h1>
-              : productByCategory.results.map((data) => (
-                <div data-testid="product" key={ data.id }>
-                  <img src={ data.thumbnail } alt={ data.title } />
-                  <p>{data.title}</p>
-                  <p>{`R$ ${data.price}`}</p>
-                  <Link
-                    to={ `/product/${data.id}` }
-                    data-testid="product-detail-link"
-                  >
-                    Detalhes
-                  </Link>
-                </div>
-              ))
-          }
-          <ProductCard
-            arrayProducts={ arrayProducts }
-            clickedBtn={ clickedBtn }
-          />
+          <div className="product-list">
+            <ProductCard
+              productByCategory={ productByCategory }
+              arrayProducts={ arrayProducts }
+              clickedBtn={ clickedBtn }
+            />
+          </div>
+
         </div>
       </div>
     );

@@ -5,12 +5,38 @@ import PropTypes from 'prop-types';
 class ProductCard extends Component {
   render() {
     const {
+      productByCategory,
       arrayProducts,
       clickedBtn,
     } = this.props;
 
     return (
-      <div className="product-list">
+      <>
+        {
+          productByCategory.length === 0
+            ? <h1>Nenhum produto por categoria</h1>
+            : productByCategory.results.map(({ id, title, thumbnail, price }) => (
+              <div
+                className="product-card"
+                data-testid="product"
+                key={ id }
+              >
+                <img src={ thumbnail } alt={ title } />
+
+                <p>{title}</p>
+
+                <p>{`R$ ${price}`}</p>
+
+                <Link
+                  to={ `/product/${id}` }
+                  data-testid="product-detail-link"
+                >
+                  Detalhes
+                </Link>
+
+              </div>
+            ))
+        }
 
         {
           !clickedBtn && (
@@ -46,13 +72,19 @@ class ProductCard extends Component {
               </div>
             ))
         }
-      </div>
+      </>
     );
   }
 }
 
 ProductCard.propTypes = {
   arrayProducts: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.string,
+    thumbnail: PropTypes.string,
+    title: PropTypes.string,
+    price: PropTypes.number,
+  })),
+  productByCategory: PropTypes.arrayOf(PropTypes.shape({
     id: PropTypes.string,
     thumbnail: PropTypes.string,
     title: PropTypes.string,
