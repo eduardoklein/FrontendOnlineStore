@@ -15,7 +15,6 @@ class App extends Component {
           <Route exact path="/" component={ ProductList } />
           <Route path="/shoppingcart" component={ ShoppingCart } />
           <Route
-            exact
             path="/product/:id"
             // render={ (props) => <Product { ...props } /> }
             component={ Product }
