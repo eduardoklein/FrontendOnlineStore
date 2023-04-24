@@ -1,33 +1,53 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
+
 import { getCategories, listProductsByQuery, searchByCategory } from '../services/api';
-import '../css/Home.css';
-import ProductsCard from './ProductsCard';
+
+import '../css/ProductList.css';
+
+import ProductCard from '../Components/ProductCard';
+import ProductCategories from '../Components/ProductCategories';
 
 class ProductList extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      dataFetch: [],
+      categoriesFetch: [],
       inputSearch: '',
+      savedInput: '',
       arrayProducts: [],
+      clickedBtn: false,
       selectedCategory: '',
       productByCategory: [],
+      categoryValue: '',
     };
   }
 
   async componentDidMount() {
-    const data = await getCategories();
-    this.setState({
-      dataFetch: data,
-    });
+    this.getCategoriesList();
   }
+
+  getCategoriesList = async () => {
+    const data = await getCategories();
+    this.setState({ categoriesFetch: data });
+  };
 
   searchInputBtn = async () => {
     const { inputSearch } = this.state;
+    this.setState({ savedInput: inputSearch });
     const products = await listProductsByQuery(inputSearch);
     this.setState({
-      arrayProducts: products,
+      arrayProducts: products.results,
+      clickedBtn: true,
+      inputSearch: '',
+    });
+  };
+
+  updateArrayProducts = async () => {
+    const { savedInput, categoryValue } = this.state;
+    const products = await getProductsFromCategoryAndQuery(categoryValue, savedInput);
+    this.setState({
+      arrayProducts: products.results,
     });
   };
 
@@ -36,6 +56,10 @@ class ProductList extends Component {
     const handleValue = type === 'checkbox' ? checked : value;
     this.setState({
       [name]: handleValue,
+    }, () => {
+      if (name === 'categoryValue') {
+        this.updateArrayProducts();
+      }
     });
   };
 
@@ -52,12 +76,16 @@ class ProductList extends Component {
   };
 
   render() {
-    const { dataFetch, inputSearch, arrayProducts, productByCategory } = this.state;
+    const { categoriesFetch,
+      productByCategory,
+      inputSearch, arrayProducts, clickedBtn,
+    } = this.state;
+
     return (
       <div className="test">
-        <aside className="categories-container">
+        {/* <aside className="categories-container">
           {
-            dataFetch.map((data, index) => (
+            categoriesFetch.map((data, index) => (
               <label data-testid="category" key={ index } htmlFor={ `radio-${index}` }>
                 <input
                   id={ `radio-${index}` }
@@ -69,7 +97,14 @@ class ProductList extends Component {
               </label>
             ))
           }
+        </aside> */}
+        <aside className="categories-container">
+          <ProductCategories
+            categoriesFetch={ categoriesFetch }
+            handleRadioChange={ this.handleRadioChange }
+          />
         </aside>
+
         <div className="input-field-container">
           <label htmlFor="inputSearch">
             <input
@@ -89,32 +124,17 @@ class ProductList extends Component {
             Pesquisar
 
           </button>
-          <div data-testid="home-initial-message" className="">
-            <h1>
-              Digite algum termo de pesquisa ou escolha uma categoria.
-            </h1>
-            <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
+
+          <Link to="/shoppingcart" data-testid="shopping-cart-button">Carrinho</Link>
+
+          <div className="product-list">
+            <ProductCard
+              productByCategory={ productByCategory }
+              arrayProducts={ arrayProducts }
+              clickedBtn={ clickedBtn }
+            />
           </div>
-          {
-            productByCategory.length === 0
-              ? <h1>Nenhum produto por categoria</h1>
-              : productByCategory.results.map((data) => (
-                <div data-testid="product" key={ data.id }>
-                  <p>{data.title}</p>
-                </div>
-              ))
-          }
-          { arrayProducts.length === 0
-            ? <h1>Nenhum produto foi encontrado</h1>
-            : arrayProducts.results.map(({ title, thumbnail, price, id }) => (
-              <ProductsCard
-                key={ id }
-                title={ title }
-                thumbnail={ thumbnail }
-                price={ price }
-                id={ id }
-              />
-            ))}
+
         </div>
       </div>
     );

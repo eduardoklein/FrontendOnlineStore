@@ -3,8 +3,7 @@ import { Route, Switch } from 'react-router-dom/cjs/react-router-dom.min';
 
 import ProductList from './Pages/ProductList';
 import ShoppingCart from './Pages/ShoppingCart';
-
-// import { getCategories, getProductsFromCategoryAndQuery } from './services/api';
+import Product from './Pages/Product';
 
 class App extends Component {
   render() {
@@ -13,6 +12,7 @@ class App extends Component {
         <Switch>
           <Route exact path="/" component={ ProductList } />
           <Route path="/shoppingcart" component={ ShoppingCart } />
+          <Route path="/product/:id" component={ Product } />
         </Switch>
       </div>
     );
